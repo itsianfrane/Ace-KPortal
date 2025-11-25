@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ace-K Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SNACKBAR -->
+    <div id="snackbar"></div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <img src="sklogo.jpg" class="login-logo" alt="Ace-K Logo">
+            <h2>Ace-K Portal Login</h2>
+            <input type="text" id="login-username" placeholder="Username">
+            <input type="password" id="login-password" placeholder="Password">
+            <button onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <!-- MAIN PORTAL -->
+    <div id="portal" class="container hidden">
+
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="sklogo.jpg" alt="Ace-K Logo" class="logo">
+            </div>
+            <h2>Ace-K Portal</h2>
+
+            <!-- USER NAV -->
+            <nav id="user-nav" class="hidden">
+                <button class="sidebar-btn" onclick="toggleContent('dashboard')">Dashboard</button>
+                <button class="sidebar-btn" onclick="toggleContent('projects')">SK Projects</button>
+                <button class="sidebar-btn" onclick="toggleContent('announcements')">Announcements</button>
+                <button class="sidebar-btn" onclick="toggleContent('orgchart')">Org Chart</button>
+                <button class="sidebar-btn" onclick="toggleContent('calendar')">Calendar</button>
+                <button class="sidebar-btn" onclick="toggleContent('contacts')">Contacts</button>
+                <button class="sidebar-btn logout-btn" onclick="logout()">Logout</button>
+            </nav>
+
+            <!-- ADMIN NAV -->
+            <nav id="admin-nav" class="hidden">
+                <button class="sidebar-btn" onclick="toggleContent('dashboard')">Dashboard</button>
+                <button class="sidebar-btn" onclick="toggleContent('projects')">SK Projects</button>
+                <button class="sidebar-btn" onclick="toggleContent('announcements')">Announcements</button>
+                <button class="sidebar-btn" onclick="toggleContent('orgchart')">Org Chart</button>
+                <button class="sidebar-btn" onclick="toggleContent('calendar')">Calendar</button>
+                <button class="sidebar-btn" onclick="toggleContent('contacts')">Contacts</button>
+
+                <h3 class="admin-title">Admin Controls</h3>
+
+                <button class="sidebar-btn admin-btn" onclick="toggleContent('admin-projects')">Manage Projects</button>
+                <button class="sidebar-btn admin-btn" onclick="toggleContent('admin-announcements')">Manage Announcements</button>
+                <button class="sidebar-btn admin-btn" onclick="toggleContent('admin-calendar')">Manage Calendar</button>
+                <button class="sidebar-btn admin-btn" onclick="toggleContent('admin-org')">Manage Org Chart</button>
+                <button class="sidebar-btn admin-btn" onclick="toggleContent('admin-contacts')">Manage Contacts</button>
+
+                <button class="sidebar-btn logout-btn" onclick="logout()">Logout</button>
+            </nav>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="content-section active">
+                <h1>Welcome to Ace-K Portal</h1>
+                <p>Welcome, youth leaders! The SK Management Portal is designed to support transparency and uphold our commitment to good governance. It provides a user-friendly platform that makes it easier to share, access, and monitor accurate and reliable information. Through this system, we empower youth leaders to stay informed, actively participate in community initiatives, and foster trust between the SK and its constituents.</p>
+
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <img src="projects.jpg" class="card-img" alt="Projects">
+                        <h3>Total Projects</h3>
+                        <p id="projects-count">0</p>
+                    </div>
+                    <div class="card">
+                        <img src="announcements.jpg" class="card-img" alt="Announcements">
+                        <h3>Announcements</h3>
+                        <p id="ann-count">0</p>
+                    </div>
+                    <div class="card">
+                        <img src="events.jpg" class="card-img" alt="Events">
+                        <h3>Upcoming Events</h3>
+                        <p id="cal-count">0</p>
+                    </div>
+                    <div class="card">
+                        <img src="sk.jpg" class="card-img" alt="Org Chart">
+                        <h3>Total Officials</h3>
+                        <p id="org-count">0</p>
+                    </div>
+                    <div class="card">
+                        <img src="contacts.jpg" class="card-img" alt="Contacts">
+                        <h3>Contacts</h3>
+                        <p id="contacts-count">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section id="projects" class="content-section">
+                <h1>SK Projects</h1>
+                <p>View all SK projects below.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Project Title</th>
+                            <th>Description</th>
+                            <th>Objectives</th>
+                            <th>Budget</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projectsTable">
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- ANNOUNCEMENTS -->
+            <section id="announcements" class="content-section">
+                <h1>Announcements</h1>
+                <div id="announcementList" class="announcement-list"></div>
+            </section>
+
+            <!-- ORG CHART -->
+            <section id="orgchart" class="content-section">
+                <h1>Organizational Chart</h1>
+                <div id="orgList" class="org-chart"></div>
+            </section>
+
+            <!-- CALENDAR -->
+            <section id="calendar" class="content-section">
+                <h1>Calendar</h1>
+                <table class="calendar-table">
+                    <thead>
+                        <tr><th>Date</th><th>Event</th><th>Description</th></tr>
+                    </thead>
+                    <tbody id="calendarList"></tbody>
+                </table>
+            </section>
+
+            <!-- CONTACTS -->
+            <section id="contacts" class="content-section">
+                <h1>Important Contacts & Hotlines</h1>
+                <div id="contactsList" class="contact-cards"></div>
+            </section>
+
+            <!-- ADMIN: PROJECTS -->
+            <section id="admin-projects" class="content-section">
+                <h1>Manage SK Projects</h1>
+
+                <div class="admin-form">
+                    <input id="p-title" placeholder="Project Title">
+                    <input id="p-desc" placeholder="Description">
+                    <input id="p-obj" placeholder="Objectives">
+                    <input id="p-budget" placeholder="Budget (₱)">
+                    <input id="p-status" placeholder="Status (Completed/Ongoing/Planned)">
+                    <button onclick="addProject()">Add Project</button>
+                    <button onclick="undoProjects()" title="Undo last projects action">Undo</button>
+                    <button onclick="redoProjects()" title="Redo projects action">Redo</button>
+                </div>
+
+                <h2>Current Projects</h2>
+                <div id="adminProjectsList" class="admin-list"></div>
+            </section>
+
+            <!-- ADMIN: ANNOUNCEMENTS -->
+            <section id="admin-announcements" class="content-section">
+                <h1>Manage Announcements</h1>
+
+                <div class="admin-form">
+                    <input id="a-title" placeholder="Title">
+                    <input id="a-date" placeholder="Date">
+                    <textarea id="a-desc" placeholder="Description"></textarea>
+                    <button onclick="addAnnouncement()">Add</button>
+                    <button onclick="undoAnnouncements()">Undo</button>
+                    <button onclick="redoAnnouncements()">Redo</button>
+                </div>
+
+                <h2>Current Announcements</h2>
+                <div id="adminAnnouncementList" class="admin-list"></div>
+            </section>
+
+            <!-- ADMIN: CALENDAR -->
+            <section id="admin-calendar" class="content-section">
+                <h1>Manage Calendar Events</h1>
+
+                <div class="admin-form">
+                    <input id="c-date" placeholder="Date">
+                    <input id="c-title" placeholder="Event Title">
+                    <textarea id="c-desc" placeholder="Description"></textarea>
+                    <button onclick="addCalendar()">Add</button>
+                    <button onclick="undoCalendar()">Undo</button>
+                    <button onclick="redoCalendar()">Redo</button>
+                </div>
+
+                <h2>Events</h2>
+                <div id="adminCalendarList" class="admin-list"></div>
+            </section>
+
+            <!-- ADMIN: ORG -->
+            <section id="admin-org" class="content-section">
+                <h1>Manage Org Chart</h1>
+
+                <div class="admin-form">
+                    <input id="o-name" placeholder="Name">
+                    <input id="o-role" placeholder="Position">
+                    <input id="o-img" placeholder="Image filename (example: gio.jpg)">
+                    <button onclick="addOrg()">Add</button>
+                    <button onclick="undoOrg()">Undo</button>
+                    <button onclick="redoOrg()">Redo</button>
+                </div>
+
+                <h2>Officials</h2>
+                <div id="adminOrgList" class="admin-list"></div>
+            </section>
+
+            <!-- ADMIN: CONTACTS -->
+            <section id="admin-contacts" class="content-section">
+                <h1>Manage Contacts</h1>
+
+                <div class="admin-form">
+                    <input id="ct-name" placeholder="Contact title (e.g. Philippine Red Cross)">
+                    <input id="ct-phone" placeholder="Phone / Hotline">
+                    <button onclick="addContact()">Add</button>
+                    <button onclick="undoContacts()">Undo</button>
+                    <button onclick="redoContacts()">Redo</button>
+                </div>
+
+                <h2>Contacts</h2>
+                <div id="adminContactList" class="admin-list"></div>
+                <p style="font-size:12px;color:#666;margin-top:8px;">
+                </p>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
